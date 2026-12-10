@@ -29,7 +29,7 @@ img{display:block;max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 
 /* header */
-.hero{background:radial-gradient(120% 90% at 50% 0%,#fff 0%,var(--brand-xl) 55%,#F5E9E5 100%);padding:18px 0 16px;text-align:center;border-bottom:1px solid var(--line)}
+.hero{position:relative;background:radial-gradient(120% 90% at 50% 0%,#fff 0%,var(--brand-xl) 55%,#F5E9E5 100%);padding:18px 0 16px;text-align:center;border-bottom:1px solid var(--line)}
 .hero .logo{height:104px;width:auto;margin:0 auto}
 .hero .tag{font-family:var(--hfont);font-size:16px;color:var(--brand-d);margin:4px 0 0;font-weight:600}
 .pills{display:flex;gap:5px;flex-wrap:nowrap;justify-content:center;margin-top:8px}
@@ -208,7 +208,7 @@ main{padding:8px 0 140px}
 .line img{width:56px;height:74px;object-fit:cover;border-radius:9px;background:var(--brand-xl);flex:none}
 .line .info{flex:1;min-width:0}
 .line .info .n{font-size:13.5px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.line .info .c{font-size:12px;color:var(--muted);direction:ltr;text-align:right}
+.line .info .c{font-size:12px;color:var(--muted);direction:ltr;text-align:start}
 .line .step{width:118px;flex:none}
 .line .step button{width:32px;height:34px;font-size:18px}
 .line .step input{height:34px;font-size:14px}
@@ -303,7 +303,7 @@ footer a{color:var(--brand-d)}
   .printout h1{font-family:var(--hfont);font-size:20px;margin:0 0 2px;color:var(--brand)}
   .printout .sub{font-size:12px;color:#555;margin-bottom:10px}
   .printout table{width:100%;border-collapse:collapse;font-size:12px}
-  .printout th,.printout td{border-bottom:1px solid #ddd;padding:6px;text-align:right;vertical-align:middle}
+  .printout th,.printout td{border-bottom:1px solid #ddd;padding:6px;text-align:start;vertical-align:middle}
   .printout th{background:#f6eeec}
   .printout td img{width:44px;height:58px;object-fit:cover;border-radius:4px}
   .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -312,21 +312,45 @@ footer a{color:var(--brand-d)}
   .pgrid p{margin:4px 6px 6px}
   .pgrid h3{grid-column:1/-1;margin:10px 0 2px;font-size:15px;color:var(--brand)}
 }
+/* language switch */
+.langs{position:absolute;top:10px;inset-inline-end:12px;display:flex;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--sh);z-index:3}
+.langs button{border:0;background:transparent;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.langs button.on{background:var(--brand);color:#fff}
+html[lang="zh-CN"] body{font-family:"IBM Plex Sans Arabic","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+/* left-to-right overrides */
+html[dir=ltr] .tabwrap:before{right:auto;left:0;background:linear-gradient(to right,rgba(255,252,251,.95),transparent)}
+html[dir=ltr] .tabwrap:after{left:auto;right:0;background:linear-gradient(to left,rgba(255,252,251,.95),transparent)}
+html[dir=ltr] .code{right:auto;left:8px}
+html[dir=ltr] .qbadge{left:auto;right:8px}
+html[dir=ltr] .th b{left:auto;right:-6px}
+html[dir=ltr] .inp span{right:auto;left:12px}
+html[dir=ltr] .fld input{padding:11px 12px 11px 40px}
+html[dir=ltr] .drawer{left:auto;right:0;transform:translateX(102%)}
+html[dir=ltr] .drawer.show{transform:none}
+html[dir=ltr] .shx{left:auto;right:12px}
+html[dir=ltr] .zhint{left:auto;right:8px}
+html[dir=ltr] .strip{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+html[dir=ltr] .banner:after{left:auto;right:-30px}
+@media(max-width:420px){.hero{padding-top:44px}}
+html[dir=ltr] .pills{flex-wrap:wrap;row-gap:5px}
+html{overflow-x:clip}
+html[dir=ltr] .step{flex-direction:row-reverse}
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <img class="logo" src="https://cdn.files.salla.network/other/530765564/44f363ea-0233-4468-a261-0faf437ad520-original.webp" alt="توليب">
-    <p class="tag">كل أدوات التنسيق في مكان واحد</p>
-    <div class="pills"><span>بسعر الجملة</span><span>جملة وتجزئة بدون حد أدنى</span><span>توصيل لكل المملكة</span></div>
+    <div class="langs" id="langs" aria-label="Language"><button data-l="ar" lang="ar">ع</button><button data-l="en" lang="en">EN</button><button data-l="zh" lang="zh-CN">中文</button></div>
+    <img class="logo" src="https://cdn.files.salla.network/other/530765564/44f363ea-0233-4468-a261-0faf437ad520-original.webp" alt="Tulip">
+    <p class="tag" data-i18n="tag">كل أدوات التنسيق في مكان واحد</p>
+    <div class="pills"><span data-i18n="p1">بسعر الجملة</span><span data-i18n="p2">جملة وتجزئة بدون حد أدنى</span><span data-i18n="p3">توصيل لكل المملكة</span></div>
     <div class="how">
-      <div><b>١</b><strong>اختر المنتجات</strong>من الأقسام تحت</div>
-      <div><b>٢</b><strong>حدد الكمية</strong>بالزائد والناقص</div>
-      <div><b>٣</b><strong>أرسل طلبك</strong>ويوصلك عرض السعر</div>
+      <div><b>1</b><strong data-i18n="s1t">اختر المنتجات</strong><span data-i18n="s1d">من الأقسام تحت</span></div>
+      <div><b>2</b><strong data-i18n="s2t">حدد الكمية</strong><span data-i18n="s2d">بالزائد والناقص</span></div>
+      <div><b>3</b><strong data-i18n="s3t">أرسل طلبك</strong><span data-i18n="s3d">ويوصلك عرض السعر</span></div>
     </div>
-    <div class="swipe"><span class="arr">→</span><span class="hand">👆</span><span>حرّك يمين ويسار للتنقل بين الأقسام</span><span class="arr">←</span></div>
+    <div class="swipe"><span class="arr">→</span><span class="hand">👆</span><span data-i18n="swipe">حرّك يمين ويسار للتنقل بين الأقسام</span><span class="arr">←</span></div>
   </div>
 </header>
 
@@ -334,30 +358,30 @@ footer a{color:var(--brand-d)}
   <div class="nav">
     <div class="wrap">
       <div class="search">
-        <input id="q" type="search" placeholder="ابحث باسم المنتج أو الكود…" autocomplete="off">
-        <button class="iconbtn" id="dlBtn" title="تحميل الكتالوج">⬇︎ تحميل</button>
+        <input id="q" type="search" data-i18n-ph="search" placeholder="ابحث باسم المنتج أو الكود…" autocomplete="off">
+        <button class="iconbtn" id="dlBtn" data-i18n-title="dlTitle" title="تحميل الكتالوج" data-i18n="dl">⬇︎ تحميل</button>
       </div>
       <div class="tabwrap" id="tabwrap"><button class="tarrow r" id="tR" aria-label="الأقسام السابقة"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="tabs" id="tabs"></div><button class="tarrow l" id="tL" aria-label="أقسام أكثر"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
     </div>
   </div>
-  <main class="wrap" id="list"><div class="empty">جاري تحميل المنتجات…</div></main>
+  <main class="wrap" id="list"><div class="empty" data-i18n="loading">جاري تحميل المنتجات…</div></main>
 </div>
 
 <div id="quoteView" class="hidden"><main class="wrap" id="qbox"></main></div>
 
-<footer class="wrap">توليب · واتساب <a id="waLink" href="https://wa.me/966505901150" target="_blank" rel="noopener">0505901150</a></footer>
+<footer class="wrap"><span data-i18n="tulip">توليب</span> · <span data-i18n="wa">واتساب</span> <a id="waLink" href="https://wa.me/966510951059" target="_blank" rel="noopener" dir="ltr">0510951059</a></footer>
 
 <div class="bar" id="bar">
   <div class="wrap">
     <div class="sum"><b id="barCount">0 منتج</b><div id="barSub">0 قطعة</div></div>
     <div class="strip" id="strip" aria-label="منتجات طلبك"></div>
-    <button class="cartbtn" id="openCart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>عرض الطلب</span><b id="cartN">0</b></button>
+    <button class="cartbtn" id="openCart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span data-i18n="viewOrder">عرض الطلب</span><b id="cartN">0</b></button>
   </div>
 </div>
 
 <div class="dim" id="dim"></div>
 <aside class="drawer" id="drawer" aria-label="ملخص الطلب">
-  <div class="dh"><h3>ملخص طلبك</h3><div class="dhact"><button class="cont" id="contShop">→ إكمال التسوق</button><button class="x" id="closeCart" aria-label="إغلاق">✕</button></div></div>
+  <div class="dh"><h3 data-i18n="orderSummary">ملخص طلبك</h3><div class="dhact"><button class="cont" id="contShop" data-i18n="contShop">→ إكمال التسوق</button><button class="x" id="closeCart" aria-label="إغلاق">✕</button></div></div>
   <div class="db" id="cartBody"></div>
   <div class="df" id="cartFoot"></div>
 </aside>
@@ -392,7 +416,7 @@ const TYPE_ICON={"فرد":"🙋","منسقة":"💐","محل ورد":"🏪","م�
 const STATUS={new:["جديد، ننتظر الرد","st-new"],replied:["تم إرسال عرض السعر","st-replied"],sold:["تم البيع","st-sold"],cancelled:["ملغي","st-cancelled"]};
 const BASE=location.origin+location.pathname;
 
-let ITEMS=[], BY={}, SHOW_PRICES=false, WA="966505901150", CUR=null;
+let ITEMS=[], BY={}, SHOW_PRICES=false, WA="966510951059", CUR=null;
 let cart=load("tc_cart",{}), cust=load("tc_cust",{name:"",city:"",type:""}), editing=load("tc_edit",null);
 
 function cleanName(n){return String(n||"").replace(/\s*\|\s*T-[\d-]+\s*$/,"").trim()}
@@ -401,8 +425,118 @@ function save(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=n=>Number(n).toLocaleString("en-US");
-const dt=d=>new Date(d).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{day:"numeric",month:"long",year:"numeric"});
-const money=n=>num(Math.round(n*100)/100)+" ر.س";
+const dt=d=>new Date(d).toLocaleDateString(LANG==="ar"?"ar-SA-u-ca-gregory-nu-latn":LANG==="zh"?"zh-CN":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+const money=n=>num(Math.round(n*100)/100)+" "+t("cur");
+/* ---------- languages ---------- */
+const I18N={
+ar:{title:"كتالوج توليب",tag:"كل أدوات التنسيق في مكان واحد",p1:"بسعر الجملة",p2:"جملة وتجزئة بدون حد أدنى",p3:"توصيل لكل المملكة",
+ s1t:"اختر المنتجات",s1d:"من الأقسام تحت",s2t:"حدد الكمية",s2d:"بالزائد والناقص",s3t:"أرسل طلبك",s3d:"ويوصلك عرض السعر",
+ swipe:"حرّك يمين ويسار للتنقل بين الأقسام",search:"ابحث باسم المنتج أو الكود…",dl:"⬇︎ تحميل",dlTitle:"تحميل الكتالوج",
+ loading:"جاري تحميل المنتجات…",loadErr:"تعذّر تحميل المنتجات، حدّث الصفحة بعد شوي.",tulip:"توليب",wa:"واتساب",
+ viewOrder:"عرض الطلب",nProd:"{n} منتج",nPcs:"{n} قطعة",editingBar:" · تعديل طلب #{id}",orderSummary:"ملخص طلبك",contShop:"→ إكمال التسوق",close:"إغلاق",
+ priceOnReq:"السعر عند الطلب",add:"أضف للطلب",inc:"زيادة",dec:"نقص",qty:"الكمية",
+ noResults:"ما لقينا منتج بهالبحث. جرّب الكود مثل T-1513",ofN:"{i} من {n}",subInfo:"يعرض {a} من {b} منتج · اضغط «{s}» مرة ثانية لعرض الكل",
+ zoomHint:"🔍 اضغط للتكبير",del:"حذف",cartEmpty:"طلبك فاضي. أضف منتجات من الكتالوج 🌷",backShop:"رجوع للكتالوج",
+ yourInfo:"بياناتك",yourInfoSub:"عشان نجهز لك عرض السعر ونرسله لك",name:"الاسم",namePh:"مثلاً: محمد",city:"المدينة",cityPh:"مثلاً: الرياض",
+ ctype:"نوع العميل",note:"ملاحظة",optional:"اختياري",safe:"🔒 بياناتك تنحفظ في جوالك بس، عشان ما تكتبها كل مرة",
+ priceInQuote:"السعر يوصلك بالعرض",sendNew:"اطلب عرض سعر عبر واتساب",sendEdit:"حفظ التعديل وإرساله بالواتساب",dlOrder:"⬇︎ تحميل الطلب",clearAll:"حذف كامل الطلب",
+ linkAfter:"بعد الإرسال يوصلك رابط تقدر تعدّل فيه طلبك",orderSummaryT:"ملخص الطلب",confirmClear:"اضغط «حذف كامل الطلب» مرة ثانية للتأكيد",
+ editingHint:"أنت تعدّل طلب رقم #{id}",newInstead:"طلب جديد بدلاً منه",removed:"انحذف من الطلب",
+ errName:"اكتب اسمك لو سمحت",errCity:"اكتب مدينتك",errType:"اختر نوع العميل",sending:"جاري الإرسال…",
+ locked:"هذا الطلب مقفل لأنه تم أو انلغى. أرسله كطلب جديد.",busy:"فيه ضغط حالياً، جرّب بعد دقائق أو راسلنا مباشرة.",
+ saved:"انحفظ طلبك رقم #{id}",openingWa:"الحين بيفتح الواتساب والرسالة جاهزة، بس اضغط إرسال.",openWa:"فتح الواتساب وإرسال الطلب",viewMine:"عرض طلبي وتعديله",
+ sendErr:"صار خطأ في الإرسال، تأكد من الإنترنت وجرّب مرة ثانية.",code:"الكود",product:"المنتج",price:"السعر",total:"الإجمالي",
+ preparing:"جاري تجهيز الملف… اختر «حفظ كملف PDF»",catSub:"مستلزمات تنسيق الورد · للطلب واتساب {wa}",
+ loadingOrder:"جاري تحميل الطلب…",orderNotFound:"ما لقينا هذا الطلب. تأكد من الرابط.",browse:"تصفح الكتالوج",orderLoadErr:"تعذّر تحميل الطلب، حدّث الصفحة.",
+ quoteTitle:"طلب عرض سعر #{id}",dateL:"التاريخ",typeL:"النوع",qOpen:"تقدر تزيد أو تنقص الكميات أو تحذف منتج، وبعدها اضغط «حفظ التعديل».",
+ qLocked:"هذا الطلب مقفل للتعديل. لو تبي طلب جديد ارجع للكتالوج.",qEmpty:"حذفت كل المنتجات. احفظ أو أضف منتجات.",somePrices:"بعض الأسعار ناقصة",totalX:"الإجمالي: {v}",
+ qAdd:"＋ أضف منتجات من الكتالوج",contact:"تواصل معنا",inquiry:"استفسار عن طلب رقم #{id}",addThenSave:"أضف المنتجات، وبعدها افتح الطلب واحفظ التعديل",
+ saving:"جاري الحفظ…",qLockedToast:"الطلب مقفل للتعديل",notSaved:"ما انحفظ، جرّب مرة ثانية",savedToast:"انحفظ التعديل ✓",genErr:"صار خطأ، جرّب مرة ثانية",cur:"ر.س",
+ msgNew:"🌷 *طلب عرض سعر | توليب*",msgEdit:"✏️ *تعديل طلب عرض سعر | توليب*",msgNo:"رقم الطلب",msgName:"👤 الاسم",msgCity:"📍 المدينة",msgType:"🏷️ نوع العميل",
+ msgProducts:"🛒 *المنتجات* ({n} منتج • {p} قطعة)",msgCode:"الكود",msgQty:"الكمية",msgNote:"📝 ملاحظة",msgLink:"📄 *تفاصيل الطلب بالصور وتعديله:*",msgLang:""},
+en:{title:"Tulip Catalog",tag:"All your floral arranging supplies in one place",p1:"Wholesale prices",p2:"Wholesale & retail, no minimum",p3:"Delivery across Saudi Arabia",
+ s1t:"Pick products",s1d:"from the sections below",s2t:"Set quantity",s2d:"with + and −",s3t:"Send your order",s3d:"and get a price quote",
+ swipe:"Swipe left or right to switch sections",search:"Search by product name or code…",dl:"⬇︎ Download",dlTitle:"Download catalog",
+ loading:"Loading products…",loadErr:"Couldn't load products. Please refresh in a moment.",tulip:"Tulip",wa:"WhatsApp",
+ viewOrder:"View order",nProd:"{n} products",nProd1:"{n} product",nPcs:"{n} pcs",nPcs1:"{n} pc",editingBar:" · Editing order #{id}",orderSummary:"Your order",contShop:"← Continue shopping",close:"Close",
+ priceOnReq:"Price on request",add:"Add to order",inc:"Increase",dec:"Decrease",qty:"Quantity",
+ noResults:"No products found. Try a code like T-1513",ofN:"{i} of {n}",subInfo:"Showing {a} of {b} products · tap “{s}” again to show all",
+ zoomHint:"🔍 Tap to zoom",del:"Remove",cartEmpty:"Your order is empty. Add products from the catalog 🌷",backShop:"Back to catalog",
+ yourInfo:"Your details",yourInfoSub:"So we can prepare your price quote and send it to you",name:"Name",namePh:"e.g. Ali",city:"City",cityPh:"e.g. Riyadh",
+ ctype:"Customer type",note:"Note",optional:"optional",safe:"🔒 Your details are saved only on your phone, so you don't retype them",
+ priceInQuote:"Prices come with your quote",sendNew:"Request a quote on WhatsApp",sendEdit:"Save changes & send on WhatsApp",dlOrder:"⬇︎ Download order",clearAll:"Clear order",
+ linkAfter:"After sending, you'll get a link to edit your order",orderSummaryT:"Order summary",confirmClear:"Tap “Clear order” again to confirm",
+ editingHint:"You're editing order #{id}",newInstead:"New order instead",removed:"Removed from order",
+ errName:"Please enter your name",errCity:"Please enter your city",errType:"Please choose a customer type",sending:"Sending…",
+ locked:"This order is locked because it was completed or cancelled. Send it as a new order.",busy:"We're busy right now. Try again in a few minutes or message us directly.",
+ saved:"Your order #{id} is saved",openingWa:"WhatsApp will open with the message ready. Just tap send.",openWa:"Open WhatsApp & send order",viewMine:"View & edit my order",
+ sendErr:"Sending failed. Check your connection and try again.",code:"Code",product:"Product",price:"Price",total:"Total",
+ preparing:"Preparing file… choose “Save as PDF”",catSub:"Floral arranging supplies · Order on WhatsApp {wa}",
+ loadingOrder:"Loading order…",orderNotFound:"Order not found. Please check the link.",browse:"Browse catalog",orderLoadErr:"Couldn't load the order. Please refresh.",
+ quoteTitle:"Quote request #{id}",dateL:"Date",typeL:"Type",qOpen:"You can change quantities or remove products, then tap “Save changes”.",
+ qLocked:"This order can no longer be edited. For a new order, go back to the catalog.",qEmpty:"You removed all products. Save or add products.",somePrices:"Some prices are missing",totalX:"Total: {v}",
+ qAdd:"＋ Add products from catalog",contact:"Contact us",inquiry:"Question about order #{id}",addThenSave:"Add products, then open your order and save changes",
+ saving:"Saving…",qLockedToast:"This order is locked",notSaved:"Not saved, try again",savedToast:"Changes saved ✓",genErr:"Something went wrong, try again",cur:"SAR",
+ msgNew:"🌷 *Quote request | Tulip*",msgEdit:"✏️ *Quote request update | Tulip*",msgNo:"Order no.",msgName:"👤 Name",msgCity:"📍 City",msgType:"🏷️ Customer type",
+ msgProducts:"🛒 *Products* ({n} items • {p} pcs)",msgProducts1:"🛒 *Products* ({n} item • {p} pcs)",msgCode:"Code",msgQty:"Qty",msgNote:"📝 Note",msgLink:"📄 *Order details with photos & editing:*",msgLang:"🌐 Language: English (الإنجليزية)"},
+zh:{title:"Tulip 产品目录",tag:"花艺用品 一站购齐",p1:"批发价",p2:"批发零售 无起订量",p3:"沙特全境配送",
+ s1t:"选择商品",s1d:"从下方分类中挑选",s2t:"设置数量",s2d:"用 + 和 − 调整",s3t:"发送订单",s3d:"获取报价",
+ swipe:"左右滑动切换分类",search:"按商品名称或编号搜索…",dl:"⬇︎ 下载",dlTitle:"下载目录",
+ loading:"正在加载商品…",loadErr:"商品加载失败，请稍后刷新页面。",tulip:"Tulip",wa:"WhatsApp",
+ viewOrder:"查看订单",nProd:"{n} 种商品",nPcs:"共 {n} 件",editingBar:" · 修改订单 #{id}",orderSummary:"我的订单",contShop:"← 继续选购",close:"关闭",
+ priceOnReq:"价格请询价",add:"加入订单",inc:"增加",dec:"减少",qty:"数量",
+ noResults:"未找到商品，试试编号如 T-1513",ofN:"{i} / {n}",subInfo:"显示 {a} / {b} 种商品 · 再次点击「{s}」显示全部",
+ zoomHint:"🔍 点击放大",del:"删除",cartEmpty:"订单为空，请从目录添加商品 🌷",backShop:"返回目录",
+ yourInfo:"您的信息",yourInfoSub:"以便我们为您准备并发送报价",name:"姓名",namePh:"例如：Ali",city:"城市",cityPh:"例如：利雅得",
+ ctype:"客户类型",note:"备注",optional:"选填",safe:"🔒 信息仅保存在您的手机上，无需每次重新填写",
+ priceInQuote:"价格将随报价发送",sendNew:"通过 WhatsApp 获取报价",sendEdit:"保存修改并通过 WhatsApp 发送",dlOrder:"⬇︎ 下载订单",clearAll:"清空订单",
+ linkAfter:"发送后您会收到可修改订单的链接",orderSummaryT:"订单摘要",confirmClear:"再次点击「清空订单」确认",
+ editingHint:"您正在修改订单 #{id}",newInstead:"改为新订单",removed:"已从订单删除",
+ errName:"请输入您的姓名",errCity:"请输入您的城市",errType:"请选择客户类型",sending:"发送中…",
+ locked:"该订单已完成或取消，已锁定。请作为新订单发送。",busy:"当前繁忙，请几分钟后重试或直接联系我们。",
+ saved:"订单 #{id} 已保存",openingWa:"WhatsApp 即将打开，消息已准备好，点击发送即可。",openWa:"打开 WhatsApp 发送订单",viewMine:"查看并修改我的订单",
+ sendErr:"发送失败，请检查网络后重试。",code:"编号",product:"商品",price:"价格",total:"合计",
+ preparing:"正在准备文件…请选择「另存为 PDF」",catSub:"花艺用品 · WhatsApp 订购 {wa}",
+ loadingOrder:"正在加载订单…",orderNotFound:"未找到该订单，请检查链接。",browse:"浏览目录",orderLoadErr:"订单加载失败，请刷新页面。",
+ quoteTitle:"报价请求 #{id}",dateL:"日期",typeL:"类型",qOpen:"您可以调整数量或删除商品，然后点击「保存修改」。",
+ qLocked:"该订单已无法修改。如需新订单，请返回目录。",qEmpty:"您已删除全部商品，请保存或添加商品。",somePrices:"部分价格缺失",totalX:"合计：{v}",
+ qAdd:"＋ 从目录添加商品",contact:"联系我们",inquiry:"咨询订单 #{id}",addThenSave:"添加商品后，打开订单并保存修改",
+ saving:"保存中…",qLockedToast:"订单已锁定",notSaved:"未保存，请重试",savedToast:"修改已保存 ✓",genErr:"出错了，请重试",cur:"SAR",
+ msgNew:"🌷 *报价请求 | Tulip*",msgEdit:"✏️ *修改报价请求 | Tulip*",msgNo:"订单号",msgName:"👤 姓名",msgCity:"📍 城市",msgType:"🏷️ 客户类型",
+ msgProducts:"🛒 *商品*（{n} 种 • 共 {p} 件）",msgCode:"编号",msgQty:"数量",msgNote:"📝 备注",msgLink:"📄 *订单详情（含图片）及修改：*",msgLang:"🌐 语言：中文 (الصينية)"}
+};
+const SEC_L={en:{"الورد":["Artificial Flowers","Artificial flowers in many colors and lengths"],"الفازات":["Vases","Vases and planters for arranging"],"التغليف":["Wrapping","Wrapping paper and bags"],"شرائط":["Ribbons","Decorative ribbons"],"الأدوات":["Arranging Tools","Tools, foam and arranging supplies"],"ستاندات":["Stands & Accessories","Display stands and accessories"],"البلونات":["Balloons","Balloons and accessories"],"الشموع":["Candles","Candles and decor"]},
+ zh:{"الورد":["仿真花","多种颜色与长度的仿真花"],"الفازات":["花瓶","花艺用花瓶与花器"],"التغليف":["包装","包装纸与包装袋"],"شرائط":["丝带","装饰丝带"],"الأدوات":["花艺工具","工具、花泥与花艺用品"],"ستاندات":["展示架与配件","展示架与配件"],"البلونات":["气球","气球及配件"],"الشموع":["蜡烛","蜡烛与装饰"]}};
+const SUB_L={en:{"مجففات وطبيعي":"Dried & Natural","أوراق وخضرة":"Leaves & Greenery","باقات":"Bouquets","حزم":"Bundles","فروع وأغصان":"Stems & Branches","زهور مفردة":"Single Flowers","أحواض وزرع":"Planters","أطقم ومجموعات":"Sets","قطع ديكور":"Decor Pieces","فازات زهور":"Flower Vases","سيراميك":"Ceramic","ديكورية":"Decorative","شرائط ساتان":"Satin Ribbons","خيوط":"Strings","مقصات وأدوات":"Shears & Tools","أغصان وسيقان":"Branches & Stems","خرز وزينة":"Beads & Trims","فايبرز":"Fibers","عادي":"Standard","قماش":"Fabric","رولات":"Rolls","ورق وصفائح":"Paper & Sheets","أطقم":"Sets","كاسات":"Cups","أسطوانية":"Pillar","ساتان":"Satin","مزخرف":"Patterned","أخرى":"Other"},
+ zh:{"مجففات وطبيعي":"干花与天然","أوراق وخضرة":"叶材与绿植","باقات":"花束","حزم":"花把","فروع وأغصان":"花枝","زهور مفردة":"单支花","أحواض وزرع":"花槽花盆","أطقم ومجموعات":"套装","قطع ديكور":"装饰摆件","فازات زهور":"花瓶","سيراميك":"陶瓷","ديكورية":"装饰款","شرائط ساتان":"缎带","خيوط":"绳线","مقصات وأدوات":"剪刀与工具","أغصان وسيقان":"枝干","خرز وزينة":"珠子与饰品","فايبرز":"加厚款","عادي":"普通款","قماش":"布料","رولات":"卷材","ورق وصفائح":"纸与衬片","أطقم":"套装","كاسات":"杯蜡烛","أسطوانية":"圆柱形","ساتان":"缎面","مزخرف":"印花","أخرى":"其他"}};
+const TYPE_L={en:{"فرد":"Individual","منسقة":"Florist","محل ورد":"Flower shop","منظم مناسبات":"Event planner","أخرى":"Other"},zh:{"فرد":"个人","منسقة":"花艺师","محل ورد":"花店","منظم مناسبات":"活动策划","أخرى":"其他"}};
+const STATUS_L={en:{new:"New, awaiting reply",replied:"Quote sent",sold:"Sold",cancelled:"Cancelled"},zh:{new:"新订单，等待回复",replied:"已发送报价",sold:"已成交",cancelled:"已取消"}};
+const UNIT_RX=[[/^كيس فيه (\d+) حبة$/,"Bag of $1 pcs","每袋 $1 个"],[/^عبوة فيها (\d+) حبات$/,"Pack of $1","每包 $1 个"],[/^عبوة فيها (\d+) ورقات$/,"Pack of $1 sheets","每包 $1 张"],
+ [/^عبوة فيها (\d+) عود$/,"Pack of $1 stems","每包 $1 支"],[/^رول (\d+) ياردة$/,"Roll of $1 yd","每卷 $1 码"],[/^رول (\d+) متر$/,"Roll of $1 m","每卷 $1 米"],
+ [/^بكرة (\d+) ياردة$/,"Spool of $1 yd","每轴 $1 码"],[/^حزمة (\d+) أفرع$/,"Bundle of $1 stems","每束 $1 枝"],[/^باقة (\d+) رأس$/,"Bouquet of $1 heads","每束 $1 头"],[/^طقم (\d+) قطع$/,"Set of $1","$1 件套"]];
+let LANG=(()=>{try{const v=localStorage.getItem("tc_lang");return v&&I18N[JSON.parse(v)]?JSON.parse(v):"ar"}catch(e){return "ar"}})();
+function tr(k,v){return t(k,v)}
+function t(k,v){if(LANG==="en"&&v&&String(v.n)==="1"&&I18N.en[k+"1"])k=k+"1";let s=(I18N[LANG]&&I18N[LANG][k])??I18N.ar[k]??k;if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s}
+const RTL=()=>LANG==="ar";
+function pname(p){if(!p)return "";return LANG==="en"?(p.name_en||p.name):LANG==="zh"?(p.name_zh||p.name):p.name}
+function secName(s){return LANG!=="ar"&&SEC_L[LANG][s]?SEC_L[LANG][s][0]:(SEC_TITLE[s]||s)}
+function secDesc(s){return LANG!=="ar"&&SEC_L[LANG][s]?SEC_L[LANG][s][1]:(SEC_DESC[s]||"")}
+function subName(g){return LANG!=="ar"&&SUB_L[LANG][g]||g}
+function typeName(x){return LANG!=="ar"&&TYPE_L[LANG][x]||x}
+function unitName(u){if(!u||LANG==="ar")return u;for(const [re,en,zh] of UNIT_RX)if(re.test(u))return u.replace(re,LANG==="en"?en:zh);return u}
+function waDisp(){const w=String(WA||"");return w.startsWith("966")?"0"+w.slice(3):w}
+function applyLang(){
+  document.documentElement.lang=LANG==="zh"?"zh-CN":LANG;document.documentElement.dir=RTL()?"rtl":"ltr";document.title=t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  document.querySelectorAll("[data-i18n-title]").forEach(el=>el.title=t(el.dataset.i18nTitle));
+  document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===LANG));
+  const w=$("#waLink");if(w){w.textContent=waDisp();w.href="https://wa.me/"+WA}
+}
+function setLang(l){if(!I18N[l]||l===LANG)return;LANG=l;save("tc_lang",l);applyLang();
+  if(ITEMS.length){buildTabs();renderList();}const st=$("#strip");if(st)st.dataset.sig="";updateBar();
+  if($("#drawer").classList.contains("show"))renderCart(true);if(SHEET)renderSheet();if(QUOTE)renderQuote()}
+
 
 async function rpc(fn,args){
   const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify(args||{})});
@@ -414,63 +548,64 @@ function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show")
 /* ---------- catalog ---------- */
 async function init(){
   window.addEventListener("hashchange",route);
+  applyLang();$("#langs").onclick=e=>{const b=e.target.closest("button[data-l]");if(b)setLang(b.dataset.l)};
   try{
     const d=await rpc("cat_products");
     ITEMS=d.items||[]; SHOW_PRICES=!!d.show_prices; if(d.whatsapp) WA=d.whatsapp;
-    $("#waLink").href="https://wa.me/"+WA;
+    applyLang();
     ITEMS.forEach(p=>{p.name=cleanName(p.name);BY[p.sku]=p});
     // drop cart items no longer available
     Object.keys(cart).forEach(k=>{if(!BY[k]) delete cart[k]}); save("tc_cart",cart);
-  }catch(e){ $("#list").innerHTML='<div class="empty">تعذّر تحميل المنتجات، حدّث الصفحة بعد شوي.</div>'; }
+  }catch(e){ $("#list").innerHTML=`<div class="empty">${esc(t("loadErr"))}</div>`; }
   buildTabs(); renderList(); updateBar(); route();
 }
 function secs(){const s=[...new Set(ITEMS.map(p=>p.sec))];return s.sort((a,b)=>(SEC_ORDER.indexOf(a)+1||99)-(SEC_ORDER.indexOf(b)+1||99))}
 function buildTabs(){
   const t=$("#tabs"); const all=secs(); if(!CUR||!all.includes(CUR)) CUR=load("tc_sec",all[0]); if(!all.includes(CUR)) CUR=all[0];
-  t.innerHTML=all.map(s=>`<button class="tab" style="--c:${SEC_COLOR[s]||"var(--brand)"}" data-s="${esc(s)}"><i>${SEC_ICON[s]||"•"}</i><span>${esc(SEC_TITLE[s]||s)}</span><small>${num(ITEMS.filter(p=>p.sec===s).length)} منتج</small></button>`).join("");
+  t.innerHTML=all.map(s=>`<button class="tab" style="--c:${SEC_COLOR[s]||"var(--brand)"}" data-s="${esc(s)}"><i>${SEC_ICON[s]||"•"}</i><span>${esc(secName(s))}</span><small>${tr("nProd",{n:num(ITEMS.filter(p=>p.sec===s).length)})}</small></button>`).join("");
   t.onclick=e=>{const b=e.target.closest(".tab");if(!b)return;goSec(b.dataset.s)};
   markTab();
-  const W=$("#tabwrap");const upd=()=>{const max=t.scrollWidth-t.clientWidth,x=Math.abs(t.scrollLeft);const atR=x<4,atL=x>max-4;
+  const W=$("#tabwrap");const upd=()=>{const max=t.scrollWidth-t.clientWidth,x=Math.abs(t.scrollLeft);const atS=x<4,atE=x>max-4,atR=RTL()?atS:atE,atL=RTL()?atE:atS;
     W.classList.toggle("atR",atR);W.classList.toggle("atL",atL);$("#tR").classList.toggle("off",atR);$("#tL").classList.toggle("off",atL)};
   t.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);setTimeout(upd,50);
   $("#tL").onclick=()=>t.scrollBy({left:-t.clientWidth*.7,behavior:"smooth"});
   $("#tR").onclick=()=>t.scrollBy({left:t.clientWidth*.7,behavior:"smooth"});
 }
 function markTab(){const t=$("#tabs");t.querySelectorAll(".tab").forEach(x=>{const on=x.dataset.s===CUR&&!$("#q").value.trim();x.classList.toggle("on",on);if(on)x.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})})}
-function goSec(s,dir){if(!s)return;const all=secs();if(!dir)dir=all.indexOf(s)>all.indexOf(CUR)?"l":"r";
+function goSec(s,dir){if(!s)return;const all=secs();if(!dir){const fwd=all.indexOf(s)>all.indexOf(CUR);dir=fwd===RTL()?"l":"r"}
   CUR=s;SUB=null;save("tc_sec",s);if($("#q").value){$("#q").value=""}
   renderList(dir);markTab();
   const top=$("#list").getBoundingClientRect().top+window.scrollY-$(".nav").offsetHeight-6;if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"})}
-function stepSec(d){const all=secs();const i=all.indexOf(CUR)+d;if(i>=0&&i<all.length)goSec(all[i],d>0?"l":"r")}
-function matches(p,q){if(!q)return true;q=q.toLowerCase();return p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q)}
+function stepSec(d){const all=secs();const i=all.indexOf(CUR)+d;if(i>=0&&i<all.length)goSec(all[i],(d>0)===RTL()?"l":"r")}
+function matches(p,q){if(!q)return true;q=q.toLowerCase();return p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q)||String(p.name_en||"").toLowerCase().includes(q)||String(p.name_zh||"").includes(q)}
 function uIcon(u){u=u||"";return /^طقم|^مجموعة/.test(u)?"🧩":/^رول|^بكرة/.test(u)?"🧵":/^باقة|^حزمة|^ربطة/.test(u)?"💐":/^درزن/.test(u)?"🔢":/^بالحبة|^حبة/.test(u)?"☝️":"📦"}
-function unitHTML(u){return u?`<div class="unit"><span>${uIcon(u)}</span>${esc(u)}</div>`:""}
-function priceHTML(p){return SHOW_PRICES&&p.price!=null?`<div class="price has">${money(p.price)}</div>`:`<div class="price">السعر عند الطلب</div>`}
+function unitHTML(u){return u?`<div class="unit"><span>${uIcon(u)}</span>${esc(unitName(u))}</div>`:""}
+function priceHTML(p){return SHOW_PRICES&&p.price!=null?`<div class="price has">${money(p.price)}</div>`:`<div class="price">${t("priceOnReq")}</div>`}
 function actHTML(p){const q=cart[p.sku];
-  return q?`<div class="step"><button data-a="inc" aria-label="زيادة">+</button><input type="number" inputmode="numeric" min="1" value="${q}" data-a="set" aria-label="الكمية"><button data-a="dec" aria-label="نقص">−</button></div>`
-          :`<button class="add" data-a="add">أضف للطلب</button>`}
+  return q?`<div class="step"><button data-a="inc" aria-label="${t("inc")}">+</button><input type="number" inputmode="numeric" min="1" value="${q}" data-a="set" aria-label="${t("qty")}"><button data-a="dec" aria-label="${t("dec")}">−</button></div>`
+          :`<button class="add" data-a="add">${t("add")}</button>`}
 function cardHTML(p){const q=cart[p.sku];
   return `<div class="card${q?" in":""}" data-sku="${esc(p.sku)}">
-    <div class="ph" data-a="open"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}"><span class="code">${esc(p.sku)}</span>${q?`<span class="qbadge">${num(q)}</span>`:""}</div>
-    <div class="body"><div class="name" data-a="open">${esc(p.name)}</div>${unitHTML(p.unit)}${priceHTML(p)}<div class="act">${actHTML(p)}</div></div></div>`}
+    <div class="ph" data-a="open"><img loading="lazy" src="${esc(p.img)}" alt="${esc(pname(p))}"><span class="code">${esc(p.sku)}</span>${q?`<span class="qbadge">${num(q)}</span>`:""}</div>
+    <div class="body"><div class="name" data-a="open">${esc(pname(p))}</div>${unitHTML(p.unit)}${priceHTML(p)}<div class="act">${actHTML(p)}</div></div></div>`}
 function renderList(dir){
   const q=$("#q").value.trim(); const L=$("#list"); const all=secs();
   if(q){
     const html=all.map(s=>{const ps=ITEMS.filter(p=>p.sec===s&&matches(p,q));if(!ps.length)return"";
-      return `<section class="sec"><h2>${SEC_ICON[s]||""} ${esc(SEC_TITLE[s]||s)} <small>${num(ps.length)}</small></h2><div class="grid">${ps.map(cardHTML).join("")}</div></section>`}).join("");
-    L.innerHTML=html||`<div class="empty">ما لقينا منتج بهالبحث. جرّب الكود مثل T-1513</div>`;markTab();return;
+      return `<section class="sec"><h2>${SEC_ICON[s]||""} ${esc(secName(s))} <small>${num(ps.length)}</small></h2><div class="grid">${ps.map(cardHTML).join("")}</div></section>`}).join("");
+    L.innerHTML=html||`<div class="empty">${esc(t("noResults"))}</div>`;markTab();return;
   }
   const s=CUR, i=all.indexOf(s), c=SEC_COLOR[s]||"var(--brand)", all_ps=ITEMS.filter(p=>p.sec===s);
   const groups={};all_ps.forEach(p=>{const g=subOf(p);if(g)groups[g]=(groups[g]||0)+1});
   const gnames=(SUBS[s]||[]).map(x=>x[0]).concat(["أخرى"]).filter(g=>groups[g]);
   if(SUB&&!groups[SUB])SUB=null;
   const ps=SUB?all_ps.filter(p=>subOf(p)===SUB):all_ps;
-  const chips=gnames.length>1?`<div class="subs" style="--c:${c}">${gnames.map(g=>`<button class="sub${SUB===g?" on":""}" data-sub="${esc(g)}">${esc(g)} <b>${num(groups[g])}</b>${SUB===g?' <i>✕</i>':""}</button>`).join("")}</div>`:"";
+  const chips=gnames.length>1?`<div class="subs" style="--c:${c}">${gnames.map(g=>`<button class="sub${SUB===g?" on":""}" data-sub="${esc(g)}">${esc(subName(g))} <b>${num(groups[g])}</b>${SUB===g?' <i>✕</i>':""}</button>`).join("")}</div>`:"";
   const prev=all[i-1], next=all[i+1];
-  L.innerHTML=`<div class="banner" style="--c:${c}"><div class="ic">${SEC_ICON[s]||"•"}</div><div><h2>${esc(SEC_TITLE[s]||s)}</h2><p>${esc(SEC_DESC[s]||"")} · ${num(all_ps.length)} منتج</p></div><span class="pos">${num(i+1)} من ${num(all.length)}</span></div>
-    ${chips}${SUB?`<p class="subinfo">يعرض ${num(ps.length)} من ${num(all_ps.length)} منتج · اضغط «${esc(SUB)}» مرة ثانية لعرض الكل</p>`:""}
+  L.innerHTML=`<div class="banner" style="--c:${c}"><div class="ic">${SEC_ICON[s]||"•"}</div><div><h2>${esc(secName(s))}</h2><p>${esc(secDesc(s))} · ${t("nProd",{n:num(all_ps.length)})}</p></div><span class="pos">${t("ofN",{i:num(i+1),n:num(all.length)})}</span></div>
+    ${chips}${SUB?`<p class="subinfo">${esc(t("subInfo",{a:num(ps.length),b:num(all_ps.length),s:subName(SUB)}))}</p>`:""}
     <section class="sec" style="margin-top:12px"><div class="grid">${ps.map(cardHTML).join("")}</div></section>
-    <div class="pager">${prev?`<button style="--c:${SEC_COLOR[prev]}" data-go="${esc(prev)}" data-d="r">→ ${esc(SEC_TITLE[prev]||prev)}</button>`:""}${next?`<button class="nx" style="--c:${SEC_COLOR[next]}" data-go="${esc(next)}" data-d="l">${esc(SEC_TITLE[next]||next)} ←</button>`:""}</div>`;
+    <div class="pager">${prev?`<button style="--c:${SEC_COLOR[prev]}" data-go="${esc(prev)}" data-d="${RTL()?"r":"l"}">${RTL()?"→":"←"} ${esc(secName(prev))}</button>`:""}${next?`<button class="nx" style="--c:${SEC_COLOR[next]}" data-go="${esc(next)}" data-d="${RTL()?"l":"r"}">${esc(secName(next))} ${RTL()?"←":"→"}</button>`:""}</div>`;
   if(dir){L.classList.remove("slide-l","slide-r");void L.offsetWidth;L.classList.add(dir==="l"?"slide-l":"slide-r")}
 }
 function refreshCard(sku){const el=document.querySelector(`.card[data-sku="${CSS.escape(sku)}"]`);if(el&&BY[sku]) el.outerHTML=cardHTML(BY[sku])}
@@ -502,12 +637,12 @@ let st;$("#q").addEventListener("input",()=>{clearTimeout(st);st=setTimeout(()=>
   L.addEventListener("touchstart",e=>{if(e.touches.length!==1||e.target.closest(".subs,.tabs,.step,input,textarea")){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   L.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
     if($("#q").value.trim())return;
-    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<700) stepSec(dx>0?1:-1)},{passive:true});
-  document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||$("#drawer").classList.contains("show"))return;if(e.key==="ArrowLeft")stepSec(1);if(e.key==="ArrowRight")stepSec(-1)});
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-t0<700) stepSec((dx>0)===RTL()?1:-1)},{passive:true});
+  document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||$("#drawer").classList.contains("show"))return;if(e.key==="ArrowLeft")stepSec(RTL()?1:-1);if(e.key==="ArrowRight")stepSec(RTL()?-1:1)});
 })();
 
 function zoom(p){$("#lbImg").src=p.img.replace("-375x500-","-");$("#lbImg").onerror=function(){this.onerror=null;this.src=p.img};
-  $("#lbCap").innerHTML=esc(p.name)+`<span>${esc(p.sku)}</span>`;$("#lb").classList.add("show")}
+  $("#lbCap").innerHTML=esc(pname(p))+`<span>${esc(p.sku)}</span>`;$("#lb").classList.add("show")}
 $("#lb").onclick=()=>$("#lb").classList.remove("show");
 /* product sheet */
 let SHEET=null;
@@ -516,15 +651,15 @@ function openProd(sku){const p=BY[sku];if(!p)return;SHEET=sku;renderSheet();
   $("#sheet").classList.add("show");$("#sdim").classList.add("show");document.body.style.overflow="hidden"}
 function closeProd(){SHEET=null;$("#sheet").classList.remove("show");$("#sdim").classList.remove("show");document.body.style.overflow=""}
 function renderSheet(){if(!SHEET)return;const p=BY[SHEET],q=cart[SHEET];
-  $("#sheet").innerHTML=`<div class="grab"></div><button class="x shx" data-a="close" aria-label="إغلاق">✕</button>
-   <div class="shimg" data-a="zoom"><img src="${esc(bigImg(p.img))}" onerror="this.onerror=null;this.src='${esc(p.img)}'" alt="${esc(p.name)}"><span class="code">${esc(p.sku)}</span><span class="zhint">🔍 اضغط للتكبير</span></div>
+  $("#sheet").innerHTML=`<div class="grab"></div><button class="x shx" data-a="close" aria-label="${t("close")}">✕</button>
+   <div class="shimg" data-a="zoom"><img src="${esc(bigImg(p.img))}" onerror="this.onerror=null;this.src='${esc(p.img)}'" alt="${esc(pname(p))}"><span class="code">${esc(p.sku)}</span><span class="zhint">${t("zoomHint")}</span></div>
    <div class="shb" data-sku="${esc(p.sku)}">
-     <div class="shsec" style="--c:${SEC_COLOR[p.sec]||"var(--brand)"}">${SEC_ICON[p.sec]||""} ${esc(SEC_TITLE[p.sec]||p.sec)}</div>
-     <h3>${esc(p.name)}</h3>
+     <div class="shsec" style="--c:${SEC_COLOR[p.sec]||"var(--brand)"}">${SEC_ICON[p.sec]||""} ${esc(secName(p.sec))}</div>
+     <h3>${esc(pname(p))}</h3>
      ${unitHTML(p.unit)}
      ${priceHTML(p)}
-     <div class="shact">${q?`<div class="step"><button data-a="inc" aria-label="زيادة">+</button><input type="number" inputmode="numeric" min="1" value="${q}" data-a="set" aria-label="الكمية"><button data-a="dec" aria-label="نقص">−</button></div>`:`<button class="add" data-a="add">أضف للطلب</button>`}</div>
-     ${q?`<button class="cartbtn wide" data-a="cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>عرض الطلب</span><b>${num(Object.keys(cart).length)}</b></button>`:""}
+     <div class="shact">${q?`<div class="step"><button data-a="inc" aria-label="${t("inc")}">+</button><input type="number" inputmode="numeric" min="1" value="${q}" data-a="set" aria-label="${t("qty")}"><button data-a="dec" aria-label="${t("dec")}">−</button></div>`:`<button class="add" data-a="add">${t("add")}</button>`}</div>
+     ${q?`<button class="cartbtn wide" data-a="cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span>${t("viewOrder")}</span><b>${num(Object.keys(cart).length)}</b></button>`:""}
    </div>`;
   applyFx()}
 $("#sdim").onclick=closeProd;
@@ -565,13 +700,13 @@ function flyPlus(btn){
 }
 function updateBar(){const t=totals(cart);$("#bar").classList.toggle("show",t.n>0);
   $("#cartN").textContent=num(t.n);
-  $("#barCount").textContent=num(t.n)+" منتج"+(editing?` · تعديل طلب #${editing.id}`:"");
-  $("#barSub").textContent=num(t.pcs)+" قطعة"+(t.allPriced&&t.n?" · "+money(t.sum):"");
+  $("#barCount").textContent=tr("nProd",{n:num(t.n)})+(editing?tr("editingBar",{id:editing.id}):"");
+  $("#barSub").textContent=tr("nPcs",{n:num(t.pcs)})+(t.allPriced&&t.n?" · "+money(t.sum):"");
   renderStrip()}
 let LAST_ADDED=null;
 function renderStrip(){const st=$("#strip");if(!st)return;const ks=Object.keys(cart).reverse();
   const sig=ks.map(k=>k+":"+cart[k]).join(",");if(st.dataset.sig===sig)return;st.dataset.sig=sig;
-  st.innerHTML=ks.map(k=>{const p=BY[k];if(!p)return"";return `<button class="th${k===LAST_ADDED?" new":""}" data-k="${esc(k)}" title="${esc(p.name)}"><img src="${esc(p.img)}" alt=""><b>${num(cart[k])}</b></button>`}).join("");
+  st.innerHTML=ks.map(k=>{const p=BY[k];if(!p)return"";return `<button class="th${k===LAST_ADDED?" new":""}" data-k="${esc(k)}" title="${esc(pname(p))}"><img src="${esc(p.img)}" alt=""><b>${num(cart[k])}</b></button>`}).join("");
   if(LAST_ADDED){st.scrollTo({left:0,behavior:"smooth"});LAST_ADDED=null}}
 
 /* ---------- drawer ---------- */
@@ -583,81 +718,83 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(SHEET)closeProd(
 function lineHTML(p,q,priceOverride){
   const pr=priceOverride!=null?Number(priceOverride):(SHOW_PRICES&&p.price!=null?p.price:null);
   return `<div class="line" data-sku="${esc(p.sku)}"><img src="${esc(p.img)}" alt="" loading="lazy">
-    <div class="info"><div class="n">${esc(p.name)}</div><div class="c">${esc(p.sku)}</div>${unitHTML(p.unit)}
+    <div class="info"><div class="n">${esc(pname(p))}</div><div class="c">${esc(p.sku)}</div>${unitHTML(p.unit)}
       ${pr!=null?`<div class="lp">${money(pr)} × ${num(q)} = ${money(pr*q)}</div>`:""}
-      <button class="del" data-a="del">حذف</button></div>
+      <button class="del" data-a="del">${t("del")}</button></div>
     <div class="step"><button data-a="inc">+</button><input type="number" inputmode="numeric" min="1" value="${q}" data-a="set"><button data-a="dec">−</button></div></div>`}
 function renderCart(keepForm){
   const ks=Object.keys(cart), body=$("#cartBody");
   const formState=keepForm?readForm():null;
-  if(!ks.length){body.innerHTML=`<div class="empty">طلبك فاضي. أضف منتجات من الكتالوج 🌷</div>`+(editing?editHint():"");$("#cartFoot").innerHTML=`<button class="ghost" style="width:100%" id="backShop">رجوع للكتالوج</button>`;$("#backShop").onclick=closeCart;bindEdit();return}
+  if(!ks.length){body.innerHTML=`<div class="empty">${esc(tr("cartEmpty"))}</div>`+(editing?editHint():"");$("#cartFoot").innerHTML=`<button class="ghost" style="width:100%" id="backShop">${tr("backShop")}</button>`;$("#backShop").onclick=closeCart;bindEdit();return}
   const t=totals(cart);
   body.innerHTML=(editing?editHint():"")+ks.map(k=>lineHTML(BY[k],cart[k])).join("")+`
-    <div class="form"><div class="fhead"><i>📝</i><div><h4>بياناتك</h4><p>عشان نجهز لك عرض السعر ونرسله لك</p></div></div>
+    <div class="form"><div class="fhead"><i>📝</i><div><h4>${tr("yourInfo")}</h4><p>${tr("yourInfoSub")}</p></div></div>
       <div class="row2f">
-        <div class="fld" id="wName"><label>الاسم</label><div class="inp"><span>👤</span><input id="fName" autocomplete="name" value="${esc(cust.name)}" placeholder="مثلاً: محمد"></div></div>
-        <div class="fld" id="wCity"><label>المدينة</label><div class="inp"><span>📍</span><input id="fCity" autocomplete="address-level2" value="${esc(cust.city)}" placeholder="مثلاً: الرياض"></div></div>
+        <div class="fld" id="wName"><label>${tr("name")}</label><div class="inp"><span>👤</span><input id="fName" autocomplete="name" value="${esc(cust.name)}" placeholder="${esc(tr("namePh"))}"></div></div>
+        <div class="fld" id="wCity"><label>${tr("city")}</label><div class="inp"><span>📍</span><input id="fCity" autocomplete="address-level2" value="${esc(cust.city)}" placeholder="${esc(tr("cityPh"))}"></div></div>
       </div>
-      <div class="fld" id="wType"><label>نوع العميل</label><div class="chips" id="fType">${TYPES.map(x=>`<button type="button" class="chip${cust.type===x?" on":""}" data-t="${x}"><span>${TYPE_ICON[x]||"•"}</span>${x}</button>`).join("")}</div></div>
-      <div class="fld"><label>ملاحظة <small>اختياري</small></label><textarea id="fNote" rows="2">${esc(cust.note||"")}</textarea></div>
+      <div class="fld" id="wType"><label>${tr("ctype")}</label><div class="chips" id="fType">${TYPES.map(x=>`<button type="button" class="chip${cust.type===x?" on":""}" data-t="${x}"><span>${TYPE_ICON[x]||"•"}</span>${esc(typeName(x))}</button>`).join("")}</div></div>
+      <div class="fld"><label>${tr("note")} <small>${tr("optional")}</small></label><textarea id="fNote" rows="2">${esc(cust.note||"")}</textarea></div>
       <p class="err" id="fErr"></p>
-      <p class="fsafe">🔒 بياناتك تنحفظ في جوالك بس، عشان ما تكتبها كل مرة</p></div>`;
+      <p class="fsafe">${esc(tr("safe"))}</p></div>`;
   if(formState) writeForm(formState);
   $("#fType").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;cust.type=b.dataset.t;$("#fType").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));save("tc_cust",cust)};
   ["fName","fCity","fNote"].forEach(id=>$("#"+id).addEventListener("input",()=>{const f=readForm();cust={...cust,...f};save("tc_cust",cust)}));
-  $("#cartFoot").innerHTML=`<div class="tot"><span>${num(t.n)} منتج · ${num(t.pcs)} قطعة</span>${t.allPriced?`<b>${money(t.sum)}</b>`:`<span>السعر يوصلك بالعرض</span>`}</div>
-    <button class="primary wa" style="width:100%" id="send">${editing?`حفظ التعديل وإرساله بالواتساب`:`اطلب عرض سعر عبر واتساب`}</button>
-    <div class="row2" style="margin-top:8px"><button class="ghost" id="dlCart">⬇︎ تحميل الطلب</button><button class="ghost" id="clr">حذف كامل الطلب</button></div>
-    <div class="mini">بعد الإرسال يوصلك رابط تقدر تعدّل فيه طلبك</div>`;
-  $("#send").onclick=submit;$("#dlCart").onclick=()=>printCart(cart,{title:"ملخص الطلب"});
+  $("#cartFoot").innerHTML=`<div class="tot"><span>${tr("nProd",{n:num(t.n)})} · ${tr("nPcs",{n:num(t.pcs)})}</span>${t.allPriced?`<b>${money(t.sum)}</b>`:`<span>${tr("priceInQuote")}</span>`}</div>
+    <button class="primary wa" style="width:100%" id="send">${editing?tr("sendEdit"):tr("sendNew")}</button>
+    <div class="row2" style="margin-top:8px"><button class="ghost" id="dlCart">${tr("dlOrder")}</button><button class="ghost" id="clr">${tr("clearAll")}</button></div>
+    <div class="mini">${tr("linkAfter")}</div>`;
+  $("#send").onclick=submit;$("#dlCart").onclick=()=>printCart(cart,{title:tr("orderSummaryT")});
   $("#clr").onclick=()=>{if(confirmClear()){const ks2=Object.keys(cart);cart={};save("tc_cart",cart);ks2.forEach(refreshCard);updateBar();renderCart()}};
   bindEdit();
 }
-let clearArmed=0;function confirmClear(){if(Date.now()-clearArmed<3000)return true;clearArmed=Date.now();toast("اضغط «حذف كامل الطلب» مرة ثانية للتأكيد");return false}
-function editHint(){return `<div class="edithint"><span>أنت تعدّل طلب رقم #${editing.id}</span><button class="ghost" style="padding:5px 10px" id="cancelEdit">طلب جديد بدلاً منه</button></div>`}
+let clearArmed=0;function confirmClear(){if(Date.now()-clearArmed<3000)return true;clearArmed=Date.now();toast(t("confirmClear"));return false}
+function editHint(){return `<div class="edithint"><span>${t("editingHint",{id:editing.id})}</span><button class="ghost" style="padding:5px 10px" id="cancelEdit">${t("newInstead")}</button></div>`}
 function bindEdit(){const b=$("#cancelEdit");if(b)b.onclick=()=>{editing=null;save("tc_edit",null);updateBar();renderCart(true)}}
 function readForm(){return{name:($("#fName")||{}).value||"",city:($("#fCity")||{}).value||"",note:($("#fNote")||{}).value||""}}
 function writeForm(f){if($("#fName"))$("#fName").value=f.name;if($("#fCity"))$("#fCity").value=f.city;if($("#fNote"))$("#fNote").value=f.note}
 $("#cartBody").addEventListener("click",e=>{const a=e.target.closest("[data-a]");if(!a)return;const ln=a.closest(".line");if(!ln)return;const sku=ln.dataset.sku;
   if(a.dataset.a==="inc"){markFx(sku,1,a);setQty(sku,cart[sku]+1)}
   else if(a.dataset.a==="dec"){if(cart[sku]<=1){removeLine(ln,()=>setQty(sku,0));return}markFx(sku,-1,a);setQty(sku,cart[sku]-1)}
-  else if(a.dataset.a==="del"){removeLine(ln,()=>{setQty(sku,0);toast("انحذف من الطلب")})}});
+  else if(a.dataset.a==="del"){removeLine(ln,()=>{setQty(sku,0);toast(t("removed"))})}});
 $("#cartBody").addEventListener("change",e=>{if(e.target.dataset.a==="set"){const sku=e.target.closest(".line").dataset.sku;setQty(sku,e.target.value)}});
 
 function buildMsg(o){ // o:{edit,id,name,city,type,note,list:[{sku,name,qty}],link}
   const SEP="━━━━━━━━━━━━━━";const pcs=o.list.reduce((a,x)=>a+x.qty,0);
-  const out=[o.edit?"✏️ *تعديل طلب عرض سعر | توليب*":"🌷 *طلب عرض سعر | توليب*",`رقم الطلب: *#${o.id}*`,SEP,
-    `👤 الاسم: ${o.name}`,`📍 المدينة: ${o.city}`];
-  if(o.type) out.push(`🏷️ نوع العميل: ${o.type}`);
-  out.push(SEP,`🛒 *المنتجات* (${o.list.length} منتج • ${pcs} قطعة)`,"");
-  o.list.forEach((x,i)=>{out.push(`*${i+1}. ${x.name}*`,`الكود: ${x.sku}`,`الكمية: *${x.qty}*`+(x.unit?` (${x.unit})`:""),"")});
+  const c=LANG==="zh"?"：":": ";
+  const out=[o.edit?t("msgEdit"):t("msgNew"),`${t("msgNo")}${c}*#${o.id}*`];
+  if(t("msgLang")) out.push(t("msgLang"));
+  out.push(SEP,`${t("msgName")}${c}${o.name}`,`${t("msgCity")}${c}${o.city}`);
+  if(o.type) out.push(`${t("msgType")}${c}${typeName(o.type)}`);
+  out.push(SEP,t("msgProducts",{n:o.list.length,p:pcs}),"");
+  o.list.forEach((x,i)=>{out.push(`*${i+1}. ${x.name}*`,`${t("msgCode")}${c}${x.sku}`,`${t("msgQty")}${c}*${x.qty}*`+(x.unit?` (${unitName(x.unit)})`:""),"")});
   out.push(SEP);
-  if(o.note) out.push(`📝 ملاحظة: ${o.note}`,"");
-  out.push("📄 *تفاصيل الطلب بالصور وتعديله:*",o.link);
+  if(o.note) out.push(`${t("msgNote")}${c}${o.note}`,"");
+  out.push(t("msgLink"),o.link);
   return out.join("\n");
 }
 function waText(head,id,c,link){
   return buildMsg({edit:head.startsWith("تعديل"),id,name:cust.name,city:cust.city,type:cust.type,note:cust.note,
-    list:Object.keys(c).map(k=>({sku:k,name:BY[k]?BY[k].name:"",unit:BY[k]&&BY[k].unit,qty:c[k]})),link});
+    list:Object.keys(c).map(k=>({sku:k,name:BY[k]?pname(BY[k]):"",unit:BY[k]&&BY[k].unit,qty:c[k]})),link});
 }
 async function submit(){
   const f=readForm();cust={...cust,...f};save("tc_cust",cust);const err=$("#fErr");
   ["wName","wCity","wType"].forEach(i=>$("#"+i).classList.remove("bad"));
-  if(cust.name.trim().length<2){err.textContent="اكتب اسمك لو سمحت";$("#wName").classList.add("bad");$("#fName").focus();return}
-  if(cust.city.trim().length<2){err.textContent="اكتب مدينتك";$("#wCity").classList.add("bad");$("#fCity").focus();return}
-  if(!cust.type){err.textContent="اختر نوع العميل";$("#wType").classList.add("bad");$("#wType").scrollIntoView({block:"center",behavior:"smooth"});return}
-  err.textContent="";const btn=$("#send");btn.disabled=true;btn.textContent="جاري الإرسال…";
+  if(cust.name.trim().length<2){err.textContent=t("errName");$("#wName").classList.add("bad");$("#fName").focus();return}
+  if(cust.city.trim().length<2){err.textContent=t("errCity");$("#wCity").classList.add("bad");$("#fCity").focus();return}
+  if(!cust.type){err.textContent=t("errType");$("#wType").classList.add("bad");$("#wType").scrollIntoView({block:"center",behavior:"smooth"});return}
+  err.textContent="";const btn=$("#send");btn.disabled=true;btn.textContent=t("sending");
   const items=Object.keys(cart).map(k=>({sku:k,qty:cart[k]}));
   try{
     let id,token,head;
     if(editing){
       const r=await rpc("cat_quote_update",{p_token:editing.token,p_items:items});
-      if(r&&r.error==="locked"){err.textContent="هذا الطلب مقفل لأنه تم أو انلغى. أرسله كطلب جديد.";editing=null;save("tc_edit",null);btn.disabled=false;renderCart(true);return}
+      if(r&&r.error==="locked"){err.textContent=t("locked");editing=null;save("tc_edit",null);btn.disabled=false;renderCart(true);return}
       if(r&&r.error) throw new Error(r.error);
       id=editing.id;token=editing.token;head="تعديل طلب عرض سعر";
     }else{
       const r=await rpc("cat_quote_create",{p_name:cust.name,p_city:cust.city,p_type:cust.type,p_items:items,p_note:cust.note||null});
-      if(r&&r.error==="busy"){err.textContent="فيه ضغط حالياً، جرّب بعد دقائق أو راسلنا مباشرة.";btn.disabled=false;btn.textContent="اطلب عرض سعر عبر واتساب";return}
+      if(r&&r.error==="busy"){err.textContent=t("busy");btn.disabled=false;btn.textContent=t("sendNew");return}
       if(!r||r.error) throw new Error(r&&r.error);
       id=r.id;token=r.token;head="طلب عرض سعر";
     }
@@ -666,13 +803,13 @@ async function submit(){
     const sent={...cart};
     cart={};save("tc_cart",cart);editing=null;save("tc_edit",null);
     Object.keys(sent).forEach(refreshCard);updateBar();
-    $("#cartBody").innerHTML=`<div class="empty" style="padding:30px 6px"><div style="font-size:42px">✅</div><h3 style="margin:6px 0">انحفظ طلبك رقم #${id}</h3>
-      <p>الحين بيفتح الواتساب والرسالة جاهزة، بس اضغط إرسال.</p>
-      <a class="primary wa" style="display:block;text-decoration:none;margin:12px 0" href="${esc(wa)}" target="_blank" rel="noopener">فتح الواتساب وإرسال الطلب</a>
-      <a class="ghost" style="display:block;text-decoration:none" href="#q=${esc(token)}" id="toQuote">عرض طلبي وتعديله</a></div>`;
+    $("#cartBody").innerHTML=`<div class="empty" style="padding:30px 6px"><div style="font-size:42px">✅</div><h3 style="margin:6px 0">${t("saved",{id})}</h3>
+      <p>${t("openingWa")}</p>
+      <a class="primary wa" style="display:block;text-decoration:none;margin:12px 0" href="${esc(wa)}" target="_blank" rel="noopener">${t("openWa")}</a>
+      <a class="ghost" style="display:block;text-decoration:none" href="#q=${esc(token)}" id="toQuote">${t("viewMine")}</a></div>`;
     $("#cartFoot").innerHTML="";$("#toQuote").onclick=()=>closeCart();
     location.href=wa;
-  }catch(e){err.textContent="صار خطأ في الإرسال، تأكد من الإنترنت وجرّب مرة ثانية.";btn.disabled=false;btn.textContent=editing?"حفظ التعديل وإرساله بالواتساب":"اطلب عرض سعر عبر واتساب"}
+  }catch(e){err.textContent=t("sendErr");btn.disabled=false;btn.textContent=editing?t("sendEdit"):t("sendNew")}
 }
 
 /* ---------- printing / download ---------- */
@@ -681,19 +818,19 @@ function printCart(c,opt){
   let sum=0,all=true;
   const rows=ks.map((k,i)=>{const p=BY[k]||opt.lookup&&opt.lookup[k];if(!p)return"";const price=pr?pr[k]:(SHOW_PRICES?p.price:null);
     if(price!=null&&price!=="")sum+=Number(price)*c[k];else all=false;
-    return `<tr><td>${i+1}</td><td><img src="${esc(p.img)}"></td><td dir="ltr">${esc(k)}</td><td>${esc(p.name)}${p.unit?`<br><small>${esc(p.unit)}</small>`:""}</td><td>${num(c[k])}</td>${pr||SHOW_PRICES?`<td>${price!=null&&price!==""?money(price):"—"}</td><td>${price!=null&&price!==""?money(price*c[k]):"—"}</td>`:""}</tr>`}).join("");
+    return `<tr><td>${i+1}</td><td><img src="${esc(p.img)}"></td><td dir="ltr">${esc(k)}</td><td>${esc(pname(p))}${p.unit?`<br><small>${esc(unitName(p.unit))}</small>`:""}</td><td>${num(c[k])}</td>${pr||SHOW_PRICES?`<td>${price!=null&&price!==""?money(price):"—"}</td><td>${price!=null&&price!==""?money(price*c[k]):"—"}</td>`:""}</tr>`}).join("");
   const hasP=pr||SHOW_PRICES;
-  $("#printout").innerHTML=`<h1>توليب · ${esc(opt.title)}</h1><div class="sub">${esc(opt.sub||"")} ${dt(Date.now())} · واتساب 0505901150</div>
-    <table><thead><tr><th>#</th><th></th><th>الكود</th><th>المنتج</th><th>الكمية</th>${hasP?"<th>السعر</th><th>الإجمالي</th>":""}</tr></thead><tbody>${rows}</tbody></table>
-    <p style="margin-top:10px;font-size:13px"><b>${num(t.n||ks.length)} منتج · ${num(ks.reduce((a,k)=>a+c[k],0))} قطعة</b>${hasP&&all?` · الإجمالي ${money(sum)}`:""}</p>`;
+  $("#printout").innerHTML=`<h1>${tr("tulip")} · ${esc(opt.title)}</h1><div class="sub">${esc(opt.sub||"")} ${dt(Date.now())} · ${tr("wa")} ${waDisp()}</div>
+    <table><thead><tr><th>#</th><th></th><th>${tr("code")}</th><th>${tr("product")}</th><th>${tr("qty")}</th>${hasP?`<th>${tr("price")}</th><th>${tr("total")}</th>`:""}</tr></thead><tbody>${rows}</tbody></table>
+    <p style="margin-top:10px;font-size:13px"><b>${tr("nProd",{n:num(t.n||ks.length)})} · ${tr("nPcs",{n:num(ks.reduce((a,k)=>a+c[k],0))})}</b>${hasP&&all?` · ${tr("totalX",{v:money(sum)})}`:""}</p>`;
   afterImages(()=>window.print());
 }
 function printCatalog(){
   const q=$("#q").value.trim();
   const html=(q?secs():[CUR]).map(s=>{const ps=ITEMS.filter(p=>p.sec===s&&matches(p,q));if(!ps.length)return"";
-    return `<h3>${esc(SEC_TITLE[s]||s)}</h3>`+ps.map(p=>`<div><img src="${esc(p.img)}"><p><b dir="ltr">${esc(p.sku)}</b><br>${esc(p.name)}${p.unit?"<br>"+esc(p.unit):""}${SHOW_PRICES&&p.price!=null?"<br>"+money(p.price):""}</p></div>`).join("")}).join("");
-  $("#printout").innerHTML=`<h1>كتالوج توليب${q?"":" · "+esc(SEC_TITLE[CUR]||CUR)}</h1><div class="sub">مستلزمات تنسيق الورد · للطلب واتساب 0505901150</div><div class="pgrid">${html}</div>`;
-  toast("جاري تجهيز الملف… اختر «حفظ كملف PDF»");
+    return `<h3>${esc(secName(s))}</h3>`+ps.map(p=>`<div><img src="${esc(p.img)}"><p><b dir="ltr">${esc(p.sku)}</b><br>${esc(pname(p))}${p.unit?"<br>"+esc(unitName(p.unit)):""}${SHOW_PRICES&&p.price!=null?"<br>"+money(p.price):""}</p></div>`).join("")}).join("");
+  $("#printout").innerHTML=`<h1>${t("title")}${q?"":" · "+esc(secName(CUR))}</h1><div class="sub">${t("catSub",{wa:waDisp()})}</div><div class="pgrid">${html}</div>`;
+  toast(t("preparing"));
   afterImages(()=>window.print());
 }
 function afterImages(cb){const imgs=[...$("#printout").querySelectorAll("img")];let left=imgs.length;if(!left)return cb();
@@ -710,32 +847,32 @@ function route(){
   if(m){closeCart();loadQuote(m[1])}else{QUOTE=null}
 }
 async function loadQuote(token){
-  const box=$("#qbox");box.innerHTML='<div class="empty">جاري تحميل الطلب…</div>';
+  const box=$("#qbox");box.innerHTML=`<div class="empty">${t("loadingOrder")}</div>`;
   try{const q=await rpc("cat_quote_get",{p_token:token});
-    if(!q){box.innerHTML='<div class="empty">ما لقينا هذا الطلب. تأكد من الرابط.<br><br><a href="#" class="primary" style="text-decoration:none">تصفح الكتالوج</a></div>';return}
+    if(!q){box.innerHTML=`<div class="empty">${t("orderNotFound")}<br><br><a href="#" class="primary" style="text-decoration:none">${t("browse")}</a></div>`;return}
     q.items.forEach(i=>i.name=cleanName(i.name));QUOTE={...q,token};QEDIT={};q.items.forEach(i=>QEDIT[i.sku]=i.qty);renderQuote();
-  }catch(e){box.innerHTML='<div class="empty">تعذّر تحميل الطلب، حدّث الصفحة.</div>'}
+  }catch(e){box.innerHTML=`<div class="empty">${t("orderLoadErr")}</div>`}
 }
-function qLookup(){const o={};QUOTE.items.forEach(i=>o[i.sku]=i);return o}
+function qLookup(){const o={};QUOTE.items.forEach(i=>{const b=BY[i.sku];o[i.sku]=b?{...i,name_en:b.name_en,name_zh:b.name_zh}:i});return o}
 function qPrices(){const o={};let any=false;QUOTE.items.forEach(i=>{if(i.price!=null&&i.price!==""){o[i.sku]=Number(i.price);any=true}});return any?o:null}
 function renderQuote(){
   const q=QUOTE,L=qLookup(),P=qPrices(),open=q.status==="new"||q.status==="replied";
   const ks=Object.keys(QEDIT);let pcs=0,sum=0,all=!!P;ks.forEach(k=>{pcs+=QEDIT[k];if(P&&P[k]!=null)sum+=P[k]*QEDIT[k];else all=false});
   const changed=JSON.stringify(Object.entries(QEDIT))!==JSON.stringify(q.items.map(i=>[i.sku,i.qty]));
-  const [stTxt,stCls]=STATUS[q.status]||[q.status,""];
+  let [stTxt,stCls]=STATUS[q.status]||[q.status,""];if(LANG!=="ar"&&STATUS_L[LANG][q.status])stTxt=STATUS_L[LANG][q.status];
   $("#qbox").innerHTML=`<div class="qhead"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
-      <h2>طلب عرض سعر #${q.id}</h2><span class="status ${stCls}">${stTxt}</span></div>
-    <div class="meta"><span>الاسم: <b>${esc(q.name)}</b></span><span>المدينة: <b>${esc(q.city)}</b></span>${q.type?`<span>النوع: <b>${esc(q.type)}</b></span>`:""}<span>التاريخ: <b>${dt(q.created_at)}</b></span></div>
-    ${q.note?`<div class="meta">ملاحظة: <b>${esc(q.note)}</b></div>`:""}
-    ${open?`<p class="mini" style="text-align:right;margin:10px 0 0">تقدر تزيد أو تنقص الكميات أو تحذف منتج، وبعدها اضغط «حفظ التعديل».</p>`:`<p class="mini" style="text-align:right;margin:10px 0 0">هذا الطلب مقفل للتعديل. لو تبي طلب جديد ارجع للكتالوج.</p>`}
+      <h2>${t("quoteTitle",{id:q.id})}</h2><span class="status ${stCls}">${stTxt}</span></div>
+    <div class="meta"><span>${t("name")}: <b>${esc(q.name)}</b></span><span>${t("city")}: <b>${esc(q.city)}</b></span>${q.type?`<span>${t("typeL")}: <b>${esc(typeName(q.type))}</b></span>`:""}<span>${t("dateL")}: <b>${dt(q.created_at)}</b></span></div>
+    ${q.note?`<div class="meta">${t("note")}: <b>${esc(q.note)}</b></div>`:""}
+    <p class="mini" style="text-align:start;margin:10px 0 0">${open?t("qOpen"):t("qLocked")}</p>
   </div>
-  <div class="qlist">${ks.length?ks.map(k=>{const p=L[k];return lineHTML(p,QEDIT[k],P?P[k]:null)}).join(""):'<div class="empty">حذفت كل المنتجات. احفظ أو أضف منتجات.</div>'}</div>
-  <div class="tot" style="margin-top:6px"><span>${num(ks.length)} منتج · ${num(pcs)} قطعة</span>${all&&ks.length?`<b>الإجمالي: ${money(sum)}</b>`:P?`<span>بعض الأسعار ناقصة</span>`:`<span>السعر يوصلك بالعرض</span>`}</div>
-  ${open&&changed?`<div class="sticky-save"><button class="primary wa" style="width:100%" id="qSave" ${ks.length?"":"disabled"}>حفظ التعديل وإرساله بالواتساب</button></div>`:""}
+  <div class="qlist">${ks.length?ks.map(k=>{const p=L[k];return lineHTML(p,QEDIT[k],P?P[k]:null)}).join(""):`<div class="empty">${t("qEmpty")}</div>`}</div>
+  <div class="tot" style="margin-top:6px"><span>${t("nProd",{n:num(ks.length)})} · ${t("nPcs",{n:num(pcs)})}</span>${all&&ks.length?`<b>${t("totalX",{v:money(sum)})}</b>`:P?`<span>${t("somePrices")}</span>`:`<span>${t("priceInQuote")}</span>`}</div>
+  ${open&&changed?`<div class="sticky-save"><button class="primary wa" style="width:100%" id="qSave" ${ks.length?"":"disabled"}>${t("sendEdit")}</button></div>`:""}
     <div class="qactions" style="margin-top:8px">
-      ${open?`<button class="ghost" id="qAdd">＋ أضف منتجات من الكتالوج</button>`:""}
-      <button class="ghost" id="qDl">⬇︎ تحميل الطلب</button>
-      <a class="ghost" style="text-decoration:none;text-align:center" href="https://wa.me/${WA}?text=${encodeURIComponent("استفسار عن طلب رقم #"+q.id)}" target="_blank" rel="noopener">تواصل معنا</a>
+      ${open?`<button class="ghost" id="qAdd">${t("qAdd")}</button>`:""}
+      <button class="ghost" id="qDl">${t("dlOrder")}</button>
+      <a class="ghost" style="text-decoration:none;text-align:center" href="https://wa.me/${WA}?text=${encodeURIComponent(t("inquiry",{id:q.id}))}" target="_blank" rel="noopener">${t("contact")}</a>
     </div>`;
   if(open){
     const ql=$(".qlist");
@@ -749,23 +886,23 @@ function renderQuote(){
     $("#qAdd").onclick=()=>{ // load quote into the catalog cart for adding
       cart={...QEDIT};save("tc_cart",cart);editing={id:q.id,token:q.token};save("tc_edit",editing);
       cust={...cust,name:q.name,city:q.city,type:q.type||cust.type};save("tc_cust",cust);
-      location.hash="";renderList();updateBar();toast("أضف المنتجات، وبعدها افتح الطلب واحفظ التعديل")};
+      location.hash="";renderList();updateBar();toast(t("addThenSave"))};
   }else{$(".qlist").querySelectorAll(".step,.del").forEach(x=>x.remove())}
   applyFx();
-  $("#qDl").onclick=()=>printCart(QEDIT,{title:"طلب عرض سعر #"+q.id,sub:q.name+" · "+q.city+" ·",prices:P,lookup:L});
+  $("#qDl").onclick=()=>printCart(QEDIT,{title:t("quoteTitle",{id:q.id}),sub:q.name+" · "+q.city+" ·",prices:P,lookup:L});
 }
 async function saveQuote(){
-  const b=$("#qSave");b.disabled=true;b.textContent="جاري الحفظ…";
+  const b=$("#qSave");b.disabled=true;b.textContent=t("saving");
   try{const items=Object.keys(QEDIT).map(k=>({sku:k,qty:QEDIT[k]}));
     const r=await rpc("cat_quote_update",{p_token:QUOTE.token,p_items:items});
-    if(r&&r.error){toast(r.error==="locked"?"الطلب مقفل للتعديل":"ما انحفظ، جرّب مرة ثانية");b.disabled=false;return}
+    if(r&&r.error){toast(r.error==="locked"?t("qLockedToast"):t("notSaved"));b.disabled=false;return}
     const L=qLookup();
     const msg=buildMsg({edit:true,id:QUOTE.id,name:QUOTE.name,city:QUOTE.city,type:QUOTE.type,note:QUOTE.note,
-      list:Object.keys(QEDIT).map(k=>({sku:k,name:L[k].name,unit:L[k].unit,qty:QEDIT[k]})),link:BASE+"#q="+QUOTE.token});
+      list:Object.keys(QEDIT).map(k=>({sku:k,name:pname(L[k]),unit:L[k].unit,qty:QEDIT[k]})),link:BASE+"#q="+QUOTE.token});
     QUOTE.items=QUOTE.items.filter(i=>QEDIT[i.sku]).map(i=>({...i,qty:QEDIT[i.sku]}));
-    toast("انحفظ التعديل ✓");renderQuote();
+    toast(t("savedToast"));renderQuote();
     location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
-  }catch(e){toast("صار خطأ، جرّب مرة ثانية");b.disabled=false}
+  }catch(e){toast(t("genErr"));b.disabled=false}
 }
 
 init();
